@@ -1,6 +1,6 @@
 ﻿namespace LibraryCatalog1
 {
-    partial class Form1
+    partial class LibraryCatalog
     {
         /// <summary>
         ///  Required designer variable.
@@ -57,6 +57,7 @@
             lblTotalBooks = new ToolStripLabel();
             lblStatus = new ToolStripLabel();
             lblError = new ToolStripLabel();
+            CSVBUTTON = new Button();
             ((System.ComponentModel.ISupportInitialize)dgBooks).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -136,7 +137,7 @@
             // cmbCategory
             // 
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Items.AddRange(new object[] { "Fiction", "Drama", "Comedy" });
+            cmbCategory.Items.AddRange(new object[] { "Fiction", "Non-Fiction", "Science", "History", "Music", "Drama", "Comedy" });
             cmbCategory.Location = new Point(100, 132);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(232, 23);
@@ -170,6 +171,7 @@
             btnUpdateBook.TabIndex = 11;
             btnUpdateBook.Text = "Update Book";
             btnUpdateBook.UseVisualStyleBackColor = true;
+            btnUpdateBook.Click += btnUpdateBook_Click;
             // 
             // btnClearInputs
             // 
@@ -187,6 +189,7 @@
             dgBooks.Name = "dgBooks";
             dgBooks.Size = new Size(504, 381);
             dgBooks.TabIndex = 13;
+            dgBooks.CellClick += dgBooks_CellClick;
             // 
             // groupBox1
             // 
@@ -227,6 +230,7 @@
             btnRemoveSelected.TabIndex = 0;
             btnRemoveSelected.Text = "Remove Selected";
             btnRemoveSelected.UseVisualStyleBackColor = true;
+            btnRemoveSelected.Click += btnRemoveSelected_Click;
             // 
             // groupBox2
             // 
@@ -251,6 +255,7 @@
             btnResetFilter.TabIndex = 5;
             btnResetFilter.Text = "Reset Filter";
             btnResetFilter.UseVisualStyleBackColor = true;
+            btnResetFilter.Click += btnResetFilter_Click;
             // 
             // btnApplyFilter
             // 
@@ -260,6 +265,7 @@
             btnApplyFilter.TabIndex = 4;
             btnApplyFilter.Text = "Apply Filter";
             btnApplyFilter.UseVisualStyleBackColor = true;
+            btnApplyFilter.Click += btnApplyFilter_Click;
             // 
             // label7
             // 
@@ -273,6 +279,7 @@
             // cmbFilterCategory
             // 
             cmbFilterCategory.FormattingEnabled = true;
+            cmbFilterCategory.Items.AddRange(new object[] { "Fiction", "Non-Fiction", "Science", "History", "Music", "Drama", "Comedy" });
             cmbFilterCategory.Location = new Point(6, 44);
             cmbFilterCategory.Name = "cmbFilterCategory";
             cmbFilterCategory.Size = new Size(121, 23);
@@ -304,6 +311,7 @@
             lblUpdate.Size = new Size(962, 25);
             lblUpdate.TabIndex = 16;
             lblUpdate.Text = "toolStrip1";
+            lblUpdate.ItemClicked += lblUpdate_ItemClicked;
             // 
             // lblTotalBooks
             // 
@@ -321,11 +329,22 @@
             lblError.Name = "lblError";
             lblError.Size = new Size(0, 22);
             // 
-            // Form1
+            // CSVBUTTON
+            // 
+            CSVBUTTON.Location = new Point(104, 383);
+            CSVBUTTON.Name = "CSVBUTTON";
+            CSVBUTTON.Size = new Size(98, 23);
+            CSVBUTTON.TabIndex = 17;
+            CSVBUTTON.Text = "CSV BUTTON";
+            CSVBUTTON.UseVisualStyleBackColor = true;
+            CSVBUTTON.Click += CSVBUTTON_Click;
+            // 
+            // LibraryCatalog
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(962, 496);
+            Controls.Add(CSVBUTTON);
             Controls.Add(lblUpdate);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -343,8 +362,8 @@
             Controls.Add(txtAuthor);
             Controls.Add(txtTitle);
             Controls.Add(txtISBN);
-            Name = "Form1";
-            Text = " ";
+            Name = "LibraryCatalog";
+            Text = " Library Catalog";
             ((System.ComponentModel.ISupportInitialize)dgBooks).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
@@ -387,5 +406,6 @@
         private ToolStripLabel lblTotalBooks;
         private ToolStripLabel lblStatus;
         private ToolStripLabel lblError;
+        private Button CSVBUTTON;
     }
 }
